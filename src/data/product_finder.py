@@ -26,8 +26,9 @@ class ProductFinder:
     def __find_in_cache(self, product_name: str) -> tuple:
         product_infos = self.__redis_repo.get_key(product_name)
         if product_infos:
-            name, price, quantity = product_infos.split(",")
-            return (0, name, float(price), int(quantity))
+            print("Product found in cache")
+            price, quantity = product_infos.split(",")  # Only 2 values stored
+            return (0, product_name, float(price), int(quantity))
 
         return None
     
@@ -55,4 +56,5 @@ class ProductFinder:
                     "quantity": product[3]
                 }
             }
+            ,status_code=200
         )
